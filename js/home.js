@@ -1,4 +1,5 @@
-// maxwellhandler.com homepage: intro edit, workflow step animation and phone menu.
+// maxwellhandler.com homepage: intro edit and workflow step animation.
+// The phone menu is in site.js, which both pages load.
 
 // Intro edit: the lede strikes old words and writes new ones in, once per page load,
 // starting when the lede is at least 60% on screen. The finished state is the CSS
@@ -100,8 +101,10 @@
   var maxTicks = steps.length * 2;
   var visible = false;
   var hovering = false;
+  var done = false;
   var ticks = 0;
   var timer = null;
+  var io = null;
 
   function paint(active) {
     for (var i = 0; i < steps.length; i++) {
@@ -110,50 +113,35 @@
   }
 
   function tick() {
-    if (!visible || hovering) return;
     ticks += 1;
     if (ticks > maxTicks) {
-      clearInterval(timer);
+      done = true;
+      sync();
       paint(-1);
+      if (io) io.disconnect();
       return;
     }
     paint((ticks - 1) % steps.length);
   }
 
+  // The timer runs only while the row is in view and not hovered, so nothing fires
+  // before the visitor scrolls to it, while they hover, or after the last cycle.
+  function sync() {
+    var run = visible && !hovering && !done;
+    if (run && !timer) timer = setInterval(tick, interval);
+    if (!run && timer) { clearInterval(timer); timer = null; }
+  }
+
   if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (entries) {
+    io = new IntersectionObserver(function (entries) {
       visible = entries[0].isIntersecting;
-    }, { threshold: 0.5 }).observe(list);
+      sync();
+    }, { threshold: 0.5 });
+    io.observe(list);
   } else {
     visible = true;
+    sync();
   }
-  list.addEventListener('mouseenter', function () { hovering = true; });
-  list.addEventListener('mouseleave', function () { hovering = false; });
-  timer = setInterval(tick, interval);
-})();
-
-// Phone menu (640px and under). A native <button>, so Enter and Space work.
-(function () {
-  var btn = document.getElementById('menu-btn');
-  var panel = document.getElementById('menu-panel');
-  if (!btn || !panel) return;
-
-  function setOpen(open) {
-    panel.classList.toggle('is-open', open);
-    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    btn.textContent = open ? 'Close' : 'Menu';
-  }
-
-  btn.addEventListener('click', function () {
-    setOpen(!panel.classList.contains('is-open'));
-  });
-  panel.addEventListener('click', function (e) {
-    if (e.target.closest('a')) setOpen(false);
-  });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && panel.classList.contains('is-open')) {
-      setOpen(false);
-      btn.focus();
-    }
-  });
+  list.addEventListener('mouseenter', function () { hovering = true; sync(); });
+  list.addEventListener('mouseleave', function () { hovering = false; sync(); });
 })();

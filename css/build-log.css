@@ -1,8 +1,8 @@
 /*
  * maxwellhandler.com build log (/how-i-built-this/)
- * Only what the homepage doesn't have. The top bar, sections, labeled lists, highlighter,
- * graphite strike (.intro__strike), "try it!"-style note, buttons and footer come from
- * home.css; every value comes from tokens.css.
+ * Build-log-only sections. The top bar, sections, steps, cards, labeled lists, highlighter,
+ * pencil marks (.strike, .hand-note, .arrow-note), buttons and footer come from base.css;
+ * every value comes from tokens.css. This page doesn't load home.css.
  */
 
 /* Header */
@@ -66,8 +66,8 @@
 .direction__date { font-family: var(--font-mono); font-size: var(--text-12); color: var(--muted); }
 .direction__name { font-size: var(--text-16); font-weight: 600; }
 .direction__text { font-size: var(--text-15); line-height: var(--leading-lede); color: var(--ink-soft); }
-/* The handwritten "this one!" reuses .try__text; this only places it on the card. */
-.direction .try__text { left: auto; right: 14px; top: 118px; }
+/* Places the shared .hand-note "this one!" on the chosen card */
+.direction__note { right: 14px; top: 118px; }
 
 /* 06 On the canvas */
 .shot { display: flex; flex-direction: column; gap: var(--space-3); }
@@ -81,7 +81,7 @@
   display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: var(--space-section) var(--space-5);
 }
 
-/* 07 How a change gets made. Step rows reuse .steps/.step from home.css (no id, so no animation). */
+/* 07 How a change gets made. Step rows reuse .steps/.step from base.css (no id, so no animation). */
 .labeled__val code { font-size: var(--text-13); }
 .labeled__key code { font-weight: 500; white-space: nowrap; }
 .labeled--wide .labeled__row { grid-template-columns: 150px minmax(0, 1fr); }
@@ -113,7 +113,7 @@
 .steps--flow .step__title { font-size: var(--text-16); }
 .steps--flow .step__text { font-size: var(--text-13); line-height: var(--leading-lede); }
 .step--mine { border-top-color: var(--pencil); }
-.log-note { margin-top: var(--space-3); }
+.log-note { margin-top: var(--space-3); font-family: var(--font-mono); font-size: var(--text-12); color: var(--muted); }
 
 /* 08 In the repo: issue → PR cards, reusing .card */
 .prs {
@@ -169,14 +169,14 @@
 /* At phone width the longer done items wrap, and the one-line pencil strike can't follow a
    second line. There they get a graphite line-through per line instead. */
 @media (max-width: 500px) {
-  .todo__item--done .intro__strike {
+  .todo__item--done .strike {
     display: inline; text-decoration: line-through; text-decoration-color: var(--graphite);
     text-decoration-thickness: var(--stroke-main);
   }
-  .todo__item--done .intro__strike-line { display: none; }
+  .todo__item--done .strike::after { content: none; }
 }
 .still__end { display: flex; flex-direction: column; justify-content: flex-end; gap: var(--space-5); }
-/* The homepage's "More to come!" arrow, taller, with two equal handwritten lines */
+/* The shared .arrow-note, taller, with two equal handwritten lines */
 .still__more { min-height: 120px; margin-left: 20px; padding-top: var(--space-1); }
 .still__close { font-size: var(--text-22); line-height: var(--leading-lede); }
 .still__back { align-self: flex-start; }
