@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Resume · Maxwell Handler</title>
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#FFFFFF">
+    <!-- The one home of the resume URL. Every Resume link on the site points at /resume/;
+         change the URL here (twice: the redirect and the fallback link) and nowhere else. -->
+    <meta http-equiv="refresh" content="0; url=https://docs.google.com/document/d/e/2PACX-1vSa-t4wATxsqZ1v1dI01KLWl1qcXCpfRZHEnMni4DiZBZm3Ps03OzvPxouRccdBIYNO9RE2usWgWGFq/pub">
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+
+    <link rel="preload" href="/assets/fonts/Geist-Regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/Geist-Medium.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/css/tokens.css">
+    <link rel="stylesheet" href="/css/base.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- Top bar: the homepage's, with links back to its sections -->
+    <header class="topbar">
+      <nav class="topbar__nav wrap" aria-label="Primary">
+        <a class="topbar__name" href="/"><svg class="topbar__mark" viewBox="5.5 5 21.5 22" aria-hidden="true" focusable="false"><path class="topbar__mark-letter" d="M9.21 20.5V7.5H12.41L16 17.57L19.59 7.5H22.79V20.5H20.41V11.53L17.14 20.48H14.86L11.59 11.53V20.5Z"/><path class="topbar__mark-line" d="M7 25.2 C 12 23.8, 18 24.8, 25.5 23.6" fill="none" stroke-width="2.4" stroke-linecap="round"/></svg><span>Maxwell Handler</span></a>
+        <div class="topbar__right">
+          <div class="nav-sections">
+            <a href="/#how-i-work">How I work</a>
+            <a href="/#builds">Builds</a>
+            <a href="/#experiments">Experiments</a>
+            <a href="/#journey">Journey</a>
+            <a href="/#contact">Contact</a>
+          </div>
+          <a class="topbar__resume" href="/resume/" target="_blank" rel="noopener noreferrer">Resume ↗</a>
+          <button type="button" class="btn btn--secondary menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu-panel">Menu</button>
+        </div>
+      </nav>
+      <nav class="menu-panel" id="menu-panel" aria-label="Sections">
+        <a href="/#how-i-work">How I work</a>
+        <a href="/#builds">Builds</a>
+        <a href="/#experiments">Experiments</a>
+        <a href="/#journey">Journey</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <div class="page-head wrap">
+        <h1 class="page-title">Resume</h1>
+        <p class="page-lede">Opening my resume in Google Docs. If it doesn’t open, use the link below.</p>
+        <div class="page-actions">
+          <a class="btn btn--primary" href="https://docs.google.com/document/d/e/2PACX-1vSa-t4wATxsqZ1v1dI01KLWl1qcXCpfRZHEnMni4DiZBZm3Ps03OzvPxouRccdBIYNO9RE2usWgWGFq/pub" target="_blank" rel="noopener noreferrer">Open the resume ↗</a>
+          <a class="link-sm" href="/">← Back to the homepage</a>
+        </div>
+      </div>
+    </main>
+
+    <script src="/js/site.js" defer></script>
+  </body>
+</html>

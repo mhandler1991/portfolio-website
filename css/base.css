@@ -127,6 +127,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 .page-title {
   font-size: var(--text-72); font-weight: 500; letter-spacing: var(--tracking-3); line-height: var(--leading-tight);
 }
+.page-lede { max-width: 720px; font-size: var(--text-22); line-height: var(--leading-lede); }
+/* A row of buttons or links under a page's lede (404, resume); keeps them content-width */
+.page-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-5); }
 
 /* Sections: 1px ink rule, 64px, content, 64px */
 .section__inner { padding: var(--space-8) 0; border-top: 1px solid var(--ink); }

@@ -7,7 +7,6 @@
 
 /* Header */
 .log-back { align-self: flex-start; }
-.log-lede { max-width: 720px; font-size: var(--text-22); line-height: var(--leading-lede); }
 .log-credit { max-width: 720px; font-size: var(--text-16); line-height: var(--leading-body); color: var(--ink-soft); }
 .stats {
   list-style: none; padding: var(--space-6) 0 0; border-top: 1px solid var(--rule);
