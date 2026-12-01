@@ -66,6 +66,8 @@ Run `/promote` (or say "promote stage → main"). It opens the `stage → main` 
 
 Open the Netlify staging site and check the changed sections at 375, 768, 1280 and 1440px, with reduced motion both on and off if the change touches `js/home.js`. Hard-refresh if the change doesn't show; Netlify usually deploys a minute or two after the merge.
 
+Staging is deliberately not a full copy of production. [`netlify.toml`](../netlify.toml) sends `X-Robots-Tag: noindex` on every staging response and returns the 404 page for the repo's non-site files (`docs/`, `CLAUDE.md`, `README.md`, `LICENSE`, the two config files). Production has neither, so check those differences on staging with `curl -sI`, not by eye.
+
 ---
 
 ## 6. Gotchas

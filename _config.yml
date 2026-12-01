@@ -1,0 +1,9 @@
+# GitHub Pages (Jekyll) settings. This is not a build step: the site has no
+# front matter or templates, so Jekyll copies files as they are. Its only job
+# here is to keep repo files that aren’t site content out of the published site.
+exclude:
+  - docs/
+  - CLAUDE.md
+  - README.md
+  - LICENSE
+  - netlify.toml

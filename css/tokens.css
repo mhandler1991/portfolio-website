@@ -1,6 +1,7 @@
 /*
- * maxwellhandler.com design tokens and global rules
- * Source: homepage v12 (reference/homepage.html). Values map to Tailwind's scale
+ * maxwellhandler.com design tokens: custom properties on :root only.
+ * Rules that use them live in base.css (shared) and each page’s own file.
+ * Source: homepage v12. Values map to Tailwind's scale
  * (stone neutrals, blue-700 accent, red-700 pencil) but the site is hand-written CSS.
  */
 :root {
@@ -11,7 +12,7 @@
   --muted: #57534E;        /* labels, meta, captions (stone-600), 7.5:1 on white */
   --rule: #E7E5E4;         /* light dividers between projects, card borders (stone-200) */
   --paper: #FFFFFF;        /* page background */
-  --paper-alt: #FAFAF9;    /* footer, phone-frame fill, secondary hover (stone-50) */
+  --paper-alt: #FAFAF9;    /* footer, secondary hover (stone-50) */
   --accent: #1D4ED8;       /* links, section numbers, active step, current-role dot (blue-700) */
   --pencil: #B91C1C;       /* hand-drawn marks and the "Didn't" label (red-700) */
   --graphite: #44403C;     /* strike-throughs in the intro edit; red stays for new words (stone-700) */
@@ -20,15 +21,16 @@
   /* Type */
   --font-sans: 'Geist', 'Helvetica Neue', Arial, sans-serif;
   --font-mono: 'Geist Mono', ui-monospace, Menlo, monospace;
-  --font-hand: 'Caveat', 'Bradley Hand', cursive;  /* the "try it!" margin note and the intro edit's inserts */
+  --font-hand: 'Caveat', 'Bradley Hand', cursive;  /* pencil notes: "try it!", intro edit inserts, "More to come!", build-log notes */
   --text-12: 12px; --text-13: 13px; --text-14: 14px; --text-15: 15px; --text-16: 16px; --text-19: 19px;
-  --text-22: 22px; --text-24: 24px; --text-28: 28px; --text-44: 44px; --text-72: 72px;
+  --text-22: 22px; --text-24: 24px; --text-26: 26px; --text-28: 28px; --text-34: 34px; --text-44: 44px; --text-72: 72px;
   --leading-tight: 1; --leading-heading: 1.1; --leading-lede: 1.45; --leading-body: 1.6;
   --tracking-label: 0.06em; --tracking-1: -0.01em; --tracking-2: -0.02em; --tracking-3: -0.03em;
 
   /* Space (4/8 scale) */
   --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px;
   --space-6: 32px; --space-7: 48px; --space-8: 64px; --space-9: 96px;
+  --space-section: 40px;   /* gap between blocks inside a section: under section titles, before CTAs and footers */
   --gutter: clamp(24px, 8vw, 120px);   /* left/right page margin */
   --content-max: 1120px;
 
@@ -47,33 +49,4 @@
   --edit-swipe: 700ms ease-out;                /* intro edit: highlighter sweep */
   --edit-reveal: 600ms ease;                   /* intro edit: replay link fades in */
   --edit-write: cubic-bezier(0.3, 0.1, 0.7, 0.9);  /* intro edit: insert writing curve; JS sets each duration */
-}
-
-body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-sans); }
-a { color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1px; }
-a:hover { color: var(--ink); }
-h1, h2, h3 { text-wrap: balance; }
-p, li { text-wrap: pretty; }
-::selection { background: rgba(255, 221, 64, 0.55); color: var(--ink); }
-html { scroll-behavior: smooth; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-
-/* Buttons */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-  min-height: var(--button-h); padding: 0 var(--space-5); border-radius: var(--radius-m);
-  font-size: var(--text-15); font-weight: 500; text-decoration: none;
-  transition: background-color 150ms ease, transform 100ms ease; }
-.btn--primary { background: var(--ink); color: var(--paper); border: 1px solid var(--ink); }
-.btn--primary:hover { background: var(--ink-hover); color: var(--paper); }
-.btn--secondary { background: var(--paper); color: var(--ink); border: 1px solid var(--ink); min-width: 150px; }
-.btn--secondary:hover { background: var(--paper-alt); color: var(--ink); }
-.btn:active { transform: translateY(1px); }
-a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--radius-s); }
-
-/* Phone menu (640px and under) */
-.menu-btn, .menu-panel { display: none; }
-@media (max-width: 640px) {
-  .nav-sections { display: none; }
-  .menu-btn { display: inline-flex; }
-  .menu-panel.is-open { display: flex; }
 }

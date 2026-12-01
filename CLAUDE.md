@@ -48,7 +48,7 @@ Static HTML, CSS and vanilla JavaScript; no build step, framework, package manag
 
 1. Read a file before editing it; edit rather than rewrite.
 2. Use the tokens in `css/tokens.css` for every color, size, space, radius and timing value (PRD P2).
-3. No inline styles in `index.html`; styles live in `css/home.css` in the existing light-BEM naming.
+3. No inline styles in any site page; styles live in `css/base.css` (shared by every page) or the page’s own file (`css/home.css`, `css/build-log.css`), in the existing light-BEM naming.
 4. Keep the accessibility bars in `README.md` "Accessibility" (PRD P3). Decorative marks stay `aria-hidden`.
 5. Copy rules: curly quotes and apostrophes, arrows → and ↗, no em dashes (PRD P4).
 6. External links open in a new tab with `rel="noopener noreferrer"`.
@@ -95,8 +95,9 @@ Static HTML, CSS and vanilla JavaScript; no build step, framework, package manag
 ## 4. Architecture rules
 
 Layout of files and what each owns: `README.md` "Architecture" and "Folder structure". Rules with teeth:
-- `css/tokens.css` loads before `css/home.css`; components never redefine a token locally.
-- `js/home.js` must do nothing when the visitor prefers reduced motion, and the phone menu must keep `aria-expanded` in sync.
+- Every page loads `css/tokens.css` (`:root` custom properties only), then `css/base.css` (shared rules), then its own file; components never redefine a token locally.
+- A part used on both pages lives in `css/base.css` under a neutral name; a page file never styles the other page’s classes, and neither page borrows a page-named class.
+- `js/site.js` (phone menu, both pages) must keep `aria-expanded` in sync. `js/home.js` (homepage only) must do nothing when the visitor prefers reduced motion, and starts no timer for an animation that isn’t on screen.
 - `archive/` is frozen reference; don't edit it unless an issue says so.
 
 ---
@@ -113,6 +114,8 @@ No automated tests by design (R15). The checks are:
 **Tooling traps that have recurred** (audit log #15):
 - **File lists in zsh.** zsh doesn't word-split an unquoted variable, so `F="a b"; grep … $F` passes one path and scans nothing. Write the files out, use an array (`"${F[@]}"`) or loop over them, and count each file inside the loop that reads it, never from the length of the list. Cycles #18, #28 and #40; recurred in #42.
 - **Screenshot slices.** On macOS, `sips --cropOffset` ignores the offset and returns the same region for every slice. Clip at capture time instead: an iframe scrolled to the target, or the `clip` option of Chrome's `Page.captureScreenshot`. Cycle #41; recurred in #42.
+- **Phone-width screenshots.** Headless Chrome won’t lay a page out narrower than its minimum window width, so `--window-size=375,…` renders a wider layout and crops it to 375. The image looks plausible but tests the wrong breakpoint. Load the page in an iframe of the exact width inside a wider window, and report `scrollWidth` against `clientWidth` from inside it. Cycle #32; recurred in #47.
+- **Scrolling to a target before a capture.** The site sets `html { scroll-behavior: smooth; }`, so a scripted scroll or an anchor jump can be caught mid-scroll and the capture comes out blank. Set `scroll-behavior: auto` on the framed document (or pass `behavior: 'instant'`) before `scrollTo`, and don’t rely on a `#fragment` URL with `--screenshot`. Cycle #34; recurred in #47.
 
 ---
 

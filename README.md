@@ -34,8 +34,8 @@ The page avoids live counts and “recent” wording on purpose, because they go
 A plain homepage that looks edited by hand: white page, warm near-black type, one blue accent, and a small set of red-pencil marks (an underline, a redaction bar, a circle, a margin note) placed on specific content.
 
 - **Tokens:** every color, size, space, radius and timing value is a CSS custom property in [`css/tokens.css`](css/tokens.css). Components use the tokens instead of raw values.
-- **Type:** Geist for text, Geist Mono for labels and meta, Caveat only for the “try it!” note. All three are self-hosted.
-- **Color roles:** blue (`--accent`) is for links, section numbers, the active step and the current role. Red (`--pencil`) always means “marked up by hand.” Yellow highlighter appears on two stats and on text selection.
+- **Type:** Geist for text, Geist Mono for labels and meta, Caveat only for handwritten pencil notes: the “try it!” note, the intro edit’s inserts, “More to come!” in Journey, and the notes on the build log. All three are self-hosted.
+- **Color roles:** blue (`--accent`) is for links, section numbers, the active step and the current role. Red (`--pencil`) always means “marked up by hand.” Yellow highlighter marks key phrases: the two Builds stats, the intro edit’s new words, key lines on the build log, and text selection.
 - **Rules:** a black rule starts each section; light gray rules separate items inside a section.
 
 ## Architecture
@@ -43,12 +43,19 @@ A plain homepage that looks edited by hand: white page, warm near-black type, on
 Static HTML, CSS and vanilla JavaScript. There is no build step, framework, package manager or CSS library.
 
 - [`index.html`](index.html) is the homepage: semantic markup (`header`, `main`, `section`, `article`, `footer`) with no inline styles.
-- [`css/tokens.css`](css/tokens.css) loads first and holds the design tokens plus global rules (links, buttons, focus rings, phone menu visibility).
-- [`css/home.css`](css/home.css) holds `@font-face` declarations and every layout and component style, written in a light BEM style (`.project__title`, `.timeline__row--current`).
-- [`js/home.js`](js/home.js) (deferred) does three things:
+- Every page loads its stylesheets in this order:
+  - [`css/tokens.css`](css/tokens.css): the design tokens, custom properties on `:root` only.
+  - [`css/base.css`](css/base.css): everything the pages share: `@font-face`, reset, links, buttons, focus rings, skip link, top bar and phone menu, page title, lede and action row, section headers, steps, cards, labeled lists, Worked/Didn’t, the highlighter, the shared pencil marks (`.strike`, `.hand-note`, `.arrow-note`) and the footer.
+  - The page’s own file: [`css/home.css`](css/home.css) for the homepage, [`css/build-log.css`](css/build-log.css) for the build log. The build log doesn’t load `home.css`. The 404 page and `/resume/` need nothing beyond `base.css`, so they have no file of their own.
+- Styles are written in a light BEM style (`.project__title`, `.timeline__row--current`). A shared part has a neutral name; neither page uses a class named after the other page’s sections.
+- [`js/site.js`](js/site.js) (deferred, every page) runs the phone menu.
+- [`js/home.js`](js/home.js) (deferred, homepage only) does two things:
   - **Intro edit:** once per page load, when the lede is 60% on screen, strikes “write PRDs” and “hand them off” and writes the new words in pencil; a replay link fades in after. The finished marks are the CSS default, so reduced motion and no-JS show them without animation.
-  - **Workflow steps:** highlights steps 01 to 05 in turn, only while the row is at least half on screen, pauses on hover, stops after two cycles, and does nothing when the visitor prefers reduced motion.
-  - **Phone menu:** at 640px and under, a Menu button opens the section links. It keeps `aria-expanded` in sync, and closes on a link click or Escape.
+  - **Workflow steps:** highlights steps 01 to 05 in turn, only while the row is at least half on screen, pauses on hover, stops after two cycles, and does nothing when the visitor prefers reduced motion. Its timer runs only while the row is on screen and not hovered.
+
+The phone menu: at 640px and under, a Menu button opens the section links. It keeps `aria-expanded` in sync, and closes on a link click or Escape.
+
+The homepage’s strikes are inline SVG because the intro edit animates them; the build log’s are static, so `.strike` draws its line with a CSS mask and the markup has no SVG. At 500px and under, the build log’s “Open edits” strikes become a plain line-through, because a one-line drawn strike can’t follow wrapped text.
 
 Layout breakpoints: 640px (compact top bar and menu) and 500px (Journey rows and the footer line stack). Builds entries switch from two columns to one on their own when the content column gets too narrow.
 
@@ -57,6 +64,7 @@ Layout breakpoints: 640px (compact top bar and menu) and 500px (Journey rows and
 ```
 .
 ├── index.html                 # The homepage
+├── 404.html                   # Served for any missing path (Pages and Netlify); noindex
 ├── favicon.ico                # Icon set: 16, 32 and 48px fallback
 ├── favicon.svg                # Icon set: scalable tab icon
 ├── favicon-32.png             # Icon set: explicit 32px PNG
@@ -64,16 +72,25 @@ Layout breakpoints: 640px (compact top bar and menu) and 500px (Journey rows and
 ├── icon-192.png               # Icon set: Android, via the manifest
 ├── icon-512.png               # Icon set: Android, via the manifest
 ├── site.webmanifest           # Points Android at the two icons
+├── robots.txt                 # Allows all but /archive/, names the sitemap
+├── sitemap.xml                # The two live pages, by hand
+├── _config.yml                # GitHub Pages: keeps non-site files unpublished
+├── netlify.toml               # Netlify (staging): noindex header, 404 for non-site files
 ├── how-i-built-this/
 │   └── index.html             # The build log page
+├── resume/
+│   └── index.html             # /resume/: redirects to the Google Docs resume; noindex
 ├── css/
-│   ├── tokens.css             # Design tokens and global rules
-│   ├── home.css               # Fonts, layout and components
-│   └── build-log.css          # Styles only the build log needs
+│   ├── tokens.css             # Design tokens (:root only)
+│   ├── base.css               # Fonts, globals and parts both pages share
+│   ├── home.css               # Homepage-only sections
+│   └── build-log.css          # Build-log-only sections
 ├── js/
-│   └── home.js                # Step animation and phone menu
+│   ├── site.js                # Phone menu (both pages)
+│   └── home.js                # Intro edit and step animation (homepage only)
 ├── assets/
-│   ├── profile.jpg            # Link-preview image (Open Graph, Twitter)
+│   ├── card.png               # Link-preview card, 1200×630 (Open Graph, Twitter)
+│   ├── profile.jpg            # Portrait, used only by the archived pages
 │   ├── build-log/             # Swatch and canvas images for the build log
 │   └── fonts/                 # Geist, Geist Mono, Caveat (woff2) + OFL licenses
 ├── archive/                   # Previous site, kept for reference (noindex)
@@ -82,8 +99,7 @@ Layout breakpoints: 640px (compact top bar and menu) and 500px (Journey rows and
 │   ├── ai/index.html          # Old AI Lab page
 │   ├── css/styles.css
 │   └── js/scripts.js
-├── nimbalyst-local/plans/     # Planning notes for the archived AI Lab page
-├── docs/                      # PRD, roadmap, rationale, workflow and command cheat sheet
+├── docs/                      # PRD, roadmap, rationale, workflow, command cheat sheet, og-card.html (card source)
 ├── .claude/skills/            # Claude Code workflow commands (/start, /merged, /promote, …)
 ├── .github/                   # Issue and pull request templates
 ├── CLAUDE.md                  # Standards for AI-assisted development
@@ -105,6 +121,14 @@ python3 -m http.server 8000
 Then open <http://localhost:8000>. Opening `index.html` directly from disk mostly works, but browsers block the self-hosted fonts over `file://`, so text falls back to system fonts.
 
 Before shipping a change, check it at 375, 768, 1280 and 1440px wide.
+
+### The resume link
+
+Every Resume link on the site points at `/resume/`, which redirects to the Google Docs resume and opens in a new tab. The Google Docs URL lives only in [`resume/index.html`](resume/index.html), in its redirect and its fallback link. To change the resume, change it there. `maxwellhandler.com/resume` is safe to share.
+
+### The link-preview card
+
+Both pages use [`assets/card.png`](assets/card.png) (1200×630, `summary_large_image`). Its source is [`docs/og-card.html`](docs/og-card.html); the comment at its top says how to regenerate it.
 
 ### Filling a placeholder
 
@@ -133,7 +157,16 @@ Copy rules: curly quotes and apostrophes (’ “ ”), arrows → and ↗, and 
 2. Merge it, then check the Netlify preview.
 3. Merge `stage` into `main` to ship to production.
 
-The custom domain is set by [`CNAME`](CNAME). `stage` is the repository's default branch; GitHub Pages builds from `main`. The full branch and command loop is in [`docs/workflow.md`](docs/workflow.md).
+The custom domain is set by [`CNAME`](CNAME). `stage` is the repository’s default branch; GitHub Pages builds from `main`.
+
+Each host reads its own config file, and neither is a build step:
+
+| File | Host | What it does |
+| --- | --- | --- |
+| [`_config.yml`](_config.yml) | GitHub Pages (production) | Jekyll would otherwise publish every Markdown file as a page. It excludes `docs/`, `CLAUDE.md`, `README.md`, `LICENSE` and `netlify.toml`. |
+| [`netlify.toml`](netlify.toml) | Netlify (staging) | Sends `X-Robots-Tag: noindex` on every response, so search engines skip staging, and returns the 404 page for `docs/`, `CLAUDE.md`, `README.md`, `LICENSE`, `_config.yml` and `netlify.toml`. |
+
+When you add a non-site file or folder, add it to both lists. Netlify already skips dotfolders (`.github/`, `.claude/`). When a page is added or removed, update [`sitemap.xml`](sitemap.xml). The full branch and command loop is in [`docs/workflow.md`](docs/workflow.md).
 
 ## Accessibility
 
