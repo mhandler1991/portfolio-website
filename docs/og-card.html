@@ -1,0 +1,48 @@
+<!doctype html>
+<!--
+  Source for assets/card.png, the 1200×630 link-preview card (Open Graph and Twitter).
+  Not a site page: docs/ is excluded from GitHub Pages. To regenerate, serve the repo root
+  (python3 -m http.server 8000), open http://localhost:8000/docs/og-card.html, and capture
+  the #card element at exactly 1200×630 and 1x scale (for example, Chrome DevTools →
+  the element → “Capture node screenshot”). Save over assets/card.png.
+  The card is a fixed-size image, so its sizes are literal pixels, not the page tokens;
+  colors and fonts still come from tokens.css and base.css.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Link-preview card source</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/base.css">
+<style>
+  body { padding: 24px; background: var(--rule); }
+  .og {
+    width: 1200px; height: 630px; padding: 72px 88px; overflow: hidden;
+    display: flex; flex-direction: column; justify-content: space-between;
+    background: var(--paper);
+  }
+  .og__bar { display: flex; align-items: center; justify-content: space-between; }
+  .og__brand { display: flex; align-items: center; gap: 14px; font-size: 26px; font-weight: 600; letter-spacing: var(--tracking-1); }
+  .og__mark { display: block; width: 52px; height: 52px; }
+  .og__url, .og__meta { font-family: var(--font-mono); font-size: 24px; color: var(--muted); }
+  .og__body { display: flex; flex-direction: column; gap: 40px; }
+  .og__name { font-size: 112px; font-weight: 500; letter-spacing: var(--tracking-3); line-height: var(--leading-tight); }
+  .og__thesis { position: relative; display: inline-block; align-self: flex-start; font-size: 40px; line-height: 1.35; }
+  .og__underline { position: absolute; left: -6px; bottom: -14px; width: calc(100% + 16px); height: 28px; overflow: visible; color: var(--pencil); }
+</style>
+</head>
+<body>
+  <div class="og" id="card">
+    <div class="og__bar">
+      <span class="og__brand"><svg class="og__mark topbar__mark" viewBox="5.5 5 21.5 22" aria-hidden="true" focusable="false"><path class="topbar__mark-letter" d="M9.21 20.5V7.5H12.41L16 17.57L19.59 7.5H22.79V20.5H20.41V11.53L17.14 20.48H14.86L11.59 11.53V20.5Z"/><path class="topbar__mark-line" d="M7 25.2 C 12 23.8, 18 24.8, 25.5 23.6" fill="none" stroke-width="2.4" stroke-linecap="round"/></svg>Maxwell Handler</span>
+      <span class="og__url">maxwellhandler.com</span>
+    </div>
+    <div class="og__body">
+      <p class="og__name">Maxwell Handler</p>
+      <p class="og__thesis">I build proofs of concept before PRDs.<svg class="og__underline" viewBox="0 0 520 18" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M3 11 C 70 6, 140 9, 210 7 S 360 5, 430 8 S 500 9, 516 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" opacity="0.9"/><path d="M40 14 C 120 11, 230 13, 330 11 S 450 12, 488 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity="0.55"/></svg></p>
+    </div>
+    <p class="og__meta">Product manager · San Diego</p>
+  </div>
+</body>
+</html>

@@ -48,7 +48,7 @@ Static HTML, CSS and vanilla JavaScript; no build step, framework, package manag
 
 1. Read a file before editing it; edit rather than rewrite.
 2. Use the tokens in `css/tokens.css` for every color, size, space, radius and timing value (PRD P2).
-3. No inline styles in either page; styles live in `css/base.css` (shared by both pages) or the page’s own file (`css/home.css`, `css/build-log.css`), in the existing light-BEM naming.
+3. No inline styles in any site page; styles live in `css/base.css` (shared by every page) or the page’s own file (`css/home.css`, `css/build-log.css`), in the existing light-BEM naming.
 4. Keep the accessibility bars in `README.md` "Accessibility" (PRD P3). Decorative marks stay `aria-hidden`.
 5. Copy rules: curly quotes and apostrophes, arrows → and ↗, no em dashes (PRD P4).
 6. External links open in a new tab with `rel="noopener noreferrer"`.

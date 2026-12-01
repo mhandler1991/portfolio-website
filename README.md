@@ -43,12 +43,12 @@ A plain homepage that looks edited by hand: white page, warm near-black type, on
 Static HTML, CSS and vanilla JavaScript. There is no build step, framework, package manager or CSS library.
 
 - [`index.html`](index.html) is the homepage: semantic markup (`header`, `main`, `section`, `article`, `footer`) with no inline styles.
-- Both pages load three stylesheets, in this order:
+- Every page loads its stylesheets in this order:
   - [`css/tokens.css`](css/tokens.css): the design tokens, custom properties on `:root` only.
-  - [`css/base.css`](css/base.css): everything both pages use: `@font-face`, reset, links, buttons, focus rings, skip link, top bar and phone menu, page title, section headers, steps, cards, labeled lists, Worked/Didn’t, the highlighter, the shared pencil marks (`.strike`, `.hand-note`, `.arrow-note`) and the footer.
-  - The page’s own file: [`css/home.css`](css/home.css) for the homepage, [`css/build-log.css`](css/build-log.css) for the build log. The build log doesn’t load `home.css`.
+  - [`css/base.css`](css/base.css): everything the pages share: `@font-face`, reset, links, buttons, focus rings, skip link, top bar and phone menu, page title, lede and action row, section headers, steps, cards, labeled lists, Worked/Didn’t, the highlighter, the shared pencil marks (`.strike`, `.hand-note`, `.arrow-note`) and the footer.
+  - The page’s own file: [`css/home.css`](css/home.css) for the homepage, [`css/build-log.css`](css/build-log.css) for the build log. The build log doesn’t load `home.css`. The 404 page and `/resume/` need nothing beyond `base.css`, so they have no file of their own.
 - Styles are written in a light BEM style (`.project__title`, `.timeline__row--current`). A shared part has a neutral name; neither page uses a class named after the other page’s sections.
-- [`js/site.js`](js/site.js) (deferred, both pages) runs the phone menu.
+- [`js/site.js`](js/site.js) (deferred, every page) runs the phone menu.
 - [`js/home.js`](js/home.js) (deferred, homepage only) does two things:
   - **Intro edit:** once per page load, when the lede is 60% on screen, strikes “write PRDs” and “hand them off” and writes the new words in pencil; a replay link fades in after. The finished marks are the CSS default, so reduced motion and no-JS show them without animation.
   - **Workflow steps:** highlights steps 01 to 05 in turn, only while the row is at least half on screen, pauses on hover, stops after two cycles, and does nothing when the visitor prefers reduced motion. Its timer runs only while the row is on screen and not hovered.
@@ -64,6 +64,7 @@ Layout breakpoints: 640px (compact top bar and menu) and 500px (Journey rows and
 ```
 .
 ├── index.html                 # The homepage
+├── 404.html                   # Served for any missing path (Pages and Netlify); noindex
 ├── favicon.ico                # Icon set: 16, 32 and 48px fallback
 ├── favicon.svg                # Icon set: scalable tab icon
 ├── favicon-32.png             # Icon set: explicit 32px PNG
@@ -76,6 +77,8 @@ Layout breakpoints: 640px (compact top bar and menu) and 500px (Journey rows and
 ├── _config.yml                # GitHub Pages: keeps non-site files unpublished
 ├── how-i-built-this/
 │   └── index.html             # The build log page
+├── resume/
+│   └── index.html             # /resume/: redirects to the Google Docs resume; noindex
 ├── css/
 │   ├── tokens.css             # Design tokens (:root only)
 │   ├── base.css               # Fonts, globals and parts both pages share
@@ -85,7 +88,8 @@ Layout breakpoints: 640px (compact top bar and menu) and 500px (Journey rows and
 │   ├── site.js                # Phone menu (both pages)
 │   └── home.js                # Intro edit and step animation (homepage only)
 ├── assets/
-│   ├── profile.jpg            # Link-preview image (Open Graph, Twitter)
+│   ├── card.png               # Link-preview card, 1200×630 (Open Graph, Twitter)
+│   ├── profile.jpg            # Portrait, used only by the archived pages
 │   ├── build-log/             # Swatch and canvas images for the build log
 │   └── fonts/                 # Geist, Geist Mono, Caveat (woff2) + OFL licenses
 ├── archive/                   # Previous site, kept for reference (noindex)
@@ -94,7 +98,7 @@ Layout breakpoints: 640px (compact top bar and menu) and 500px (Journey rows and
 │   ├── ai/index.html          # Old AI Lab page
 │   ├── css/styles.css
 │   └── js/scripts.js
-├── docs/                      # PRD, roadmap, rationale, workflow and command cheat sheet
+├── docs/                      # PRD, roadmap, rationale, workflow, command cheat sheet, og-card.html (card source)
 ├── .claude/skills/            # Claude Code workflow commands (/start, /merged, /promote, …)
 ├── .github/                   # Issue and pull request templates
 ├── CLAUDE.md                  # Standards for AI-assisted development
@@ -116,6 +120,14 @@ python3 -m http.server 8000
 Then open <http://localhost:8000>. Opening `index.html` directly from disk mostly works, but browsers block the self-hosted fonts over `file://`, so text falls back to system fonts.
 
 Before shipping a change, check it at 375, 768, 1280 and 1440px wide.
+
+### The resume link
+
+Every Resume link on the site points at `/resume/`, which redirects to the Google Docs resume and opens in a new tab. The Google Docs URL lives only in [`resume/index.html`](resume/index.html), in its redirect and its fallback link. To change the resume, change it there. `maxwellhandler.com/resume` is safe to share.
+
+### The link-preview card
+
+Both pages use [`assets/card.png`](assets/card.png) (1200×630, `summary_large_image`). Its source is [`docs/og-card.html`](docs/og-card.html); the comment at its top says how to regenerate it.
 
 ### Filling a placeholder
 
