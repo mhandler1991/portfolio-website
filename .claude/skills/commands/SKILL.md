@@ -1,4 +1,5 @@
 ---
+name: commands
 description: List this project's own .claude/skills/ commands and what each one does
 allowed-tools: Bash(ls:*)
 ---

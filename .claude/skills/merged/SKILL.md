@@ -1,6 +1,7 @@
 ---
+name: merged
 description: Sync after a PR merge — verify via API, clean up the branch, post a completion record and an audit-log entry
-argument-hint: [pr-number]
+argument-hint: '[pr-number]'
 disable-model-invocation: true
 allowed-tools: Bash(gh pr view:*), Bash(gh pr comment:*), Bash(gh issue view:*), Bash(gh issue create:*), Bash(gh issue comment:*), Bash(gh issue list:*), Bash(git checkout:*), Bash(git pull:*), Bash(git branch:*), Bash(git remote prune:*), Bash(git status:*)
 ---

@@ -1,4 +1,5 @@
 ---
+name: promote
 description: Open the integration-to-production promotion PR
 disable-model-invocation: true
 allowed-tools: Bash(git fetch:*), Bash(git log:*), Bash(gh pr create:*), Bash(gh pr list:*), Bash(git diff:*)

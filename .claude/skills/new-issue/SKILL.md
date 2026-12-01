@@ -1,6 +1,7 @@
 ---
+name: new-issue
 description: Turn a rough description into a properly shaped GitHub ticket — purpose, user story, criteria, dependencies, effort
-argument-hint: [description of the work]
+argument-hint: '[description of the work]'
 disable-model-invocation: true
 allowed-tools: Bash(gh api --method GET:*), Bash(gh issue list:*), Bash(gh issue create:*), Bash(gh issue view:*)
 ---

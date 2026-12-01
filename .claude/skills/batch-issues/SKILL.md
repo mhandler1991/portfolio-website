@@ -1,6 +1,7 @@
 ---
+name: batch-issues
 description: Work through several independent, eligible issues back-to-back, up to a batch ceiling — you still review and merge every PR
-argument-hint: [milestone name | issue numbers] [batch-size override]
+argument-hint: '[milestone name | issue numbers] [batch-size override]'
 disable-model-invocation: true
 allowed-tools: Bash(gh issue list:*), Bash(gh issue view:*), Bash(gh issue create:*), Bash(git log:*), Bash(git status:*), Bash(git branch:*), Bash(git fetch:*), Bash(git checkout:*), Bash(git pull:*), Bash(git push:*), Bash(git add:*), Bash(git commit:*), Bash(gh pr create:*), Bash(git diff:*)
 ---

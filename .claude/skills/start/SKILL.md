@@ -1,6 +1,7 @@
 ---
+name: start
 description: Start work on one or more GitHub issues — loads them, branches, implements, self-reviews, and opens the PR
-argument-hint: [issue-number ...] [anything broken or delicate]
+argument-hint: '[issue-number ...] [anything broken or delicate]'
 disable-model-invocation: true
 allowed-tools: Bash(gh issue view:*), Bash(gh issue create:*), Bash(git log:*), Bash(git status:*), Bash(git branch:*), Bash(git fetch:*), Bash(git checkout:*), Bash(git pull:*), Bash(git push:*), Bash(git add:*), Bash(git commit:*), Bash(gh pr create:*), Bash(git diff:*)
 ---

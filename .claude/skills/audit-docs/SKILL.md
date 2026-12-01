@@ -1,6 +1,7 @@
 ---
+name: audit-docs
 description: Check this project's docs and skills against the project-kickoff standard — drift, missing gates, injection and permission hazards, ticket shape, stale roadmap
-argument-hint: [optional — focus area, e.g. "just the skills"]
+argument-hint: '[optional — focus area, e.g. "just the skills"]'
 allowed-tools: Read, Grep, Glob, Bash(gh issue list:*), Bash(gh issue view:*), Bash(gh pr list:*), Bash(gh pr view:*), Bash(gh api --method GET:*)
 ---
 
