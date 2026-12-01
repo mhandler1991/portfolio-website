@@ -19,14 +19,14 @@
 
 /* Section text. Block flow, so a paragraph's top margin and the one above it collapse. */
 .log-intro {
-  margin-bottom: 40px; max-width: 680px;
+  margin-bottom: var(--space-section); max-width: 680px;
   font-size: var(--text-19); line-height: var(--leading-body); color: var(--ink-soft);
 }
 .log-text { max-width: 680px; font-size: var(--text-16); line-height: var(--leading-body); color: var(--ink-soft); }
 .log-text--s { margin-top: var(--space-4); }
 .log-text--m { margin-top: var(--space-5); }
-.log-text--l { margin-top: 40px; }
-.log-label { margin: 40px 0 var(--space-4); }
+.log-text--l { margin-top: var(--space-section); }
+.log-label { margin: var(--space-section) 0 var(--space-4); }
 .labeled--closed { border-bottom: 1px solid var(--rule); }
 .labeled__val strong { font-weight: 600; }
 
@@ -36,7 +36,7 @@
 .pencil-under__line path { fill: none; stroke: var(--pencil); stroke-width: var(--stroke-main); stroke-linecap: round; }
 
 /* Quotes */
-.quote { margin: 40px 0; max-width: 760px; display: flex; flex-direction: column; gap: var(--space-3); }
+.quote { margin: var(--space-section) 0; max-width: 760px; display: flex; flex-direction: column; gap: var(--space-3); }
 .quote blockquote {
   margin: 0; font-size: var(--text-28); font-weight: 500; line-height: var(--leading-lede); letter-spacing: var(--tracking-2);
 }
@@ -77,8 +77,8 @@
 .shot__title { font-size: var(--text-16); font-weight: 600; }
 .shot__text { font-size: var(--text-15); line-height: var(--leading-body); color: var(--ink-soft); }
 .shots {
-  margin-top: 40px;
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 40px var(--space-5);
+  margin-top: var(--space-section);
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: var(--space-section) var(--space-5);
 }
 
 /* 07 How a change gets made. Step rows reuse .steps/.step from home.css (no id, so no animation). */
@@ -134,7 +134,7 @@
 .log-cta { margin-top: var(--space-5); }
 
 /* 09 Calls I made: the Worked/Didn't pattern with section spacing */
-.log-calls { gap: 40px; }
+.log-calls { gap: var(--space-section); }
 
 /* 10 Two details */
 .mark-demo { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-7); }

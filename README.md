@@ -34,8 +34,8 @@ The page avoids live counts and “recent” wording on purpose, because they go
 A plain homepage that looks edited by hand: white page, warm near-black type, one blue accent, and a small set of red-pencil marks (an underline, a redaction bar, a circle, a margin note) placed on specific content.
 
 - **Tokens:** every color, size, space, radius and timing value is a CSS custom property in [`css/tokens.css`](css/tokens.css). Components use the tokens instead of raw values.
-- **Type:** Geist for text, Geist Mono for labels and meta, Caveat only for the “try it!” note. All three are self-hosted.
-- **Color roles:** blue (`--accent`) is for links, section numbers, the active step and the current role. Red (`--pencil`) always means “marked up by hand.” Yellow highlighter appears on two stats and on text selection.
+- **Type:** Geist for text, Geist Mono for labels and meta, Caveat only for handwritten pencil notes: the “try it!” note, the intro edit’s inserts, “More to come!” in Journey, and the notes on the build log. All three are self-hosted.
+- **Color roles:** blue (`--accent`) is for links, section numbers, the active step and the current role. Red (`--pencil`) always means “marked up by hand.” Yellow highlighter marks key phrases: the two Builds stats, the intro edit’s new words, key lines on the build log, and text selection.
 - **Rules:** a black rule starts each section; light gray rules separate items inside a section.
 
 ## Architecture
@@ -74,7 +74,7 @@ Layout breakpoints: 640px (compact top bar and menu) and 500px (Journey rows and
 │   ├── home.css               # Fonts, layout and components
 │   └── build-log.css          # Styles only the build log needs
 ├── js/
-│   └── home.js                # Step animation and phone menu
+│   └── home.js                # Intro edit, step animation and phone menu
 ├── assets/
 │   ├── profile.jpg            # Link-preview image (Open Graph, Twitter)
 │   ├── build-log/             # Swatch and canvas images for the build log

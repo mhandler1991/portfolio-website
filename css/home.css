@@ -1,6 +1,7 @@
 /*
  * maxwellhandler.com homepage (v12)
- * Layout and components. Every value comes from tokens.css or DESIGN.md.
+ * Layout and components. Every shared value comes from tokens.css; one-off component
+ * dimensions stay literal with a comment saying why.
  */
 
 /* Fonts (self-hosted, OFL; licenses in assets/fonts/) */
@@ -169,7 +170,7 @@ button { font: inherit; cursor: pointer; }
 /* Sections: 1px ink rule, 64px, content, 64px */
 .section__inner { padding: var(--space-8) 0; border-top: 1px solid var(--ink); }
 .section-title {
-  margin-bottom: 40px; display: flex; align-items: baseline; gap: var(--space-4);
+  margin-bottom: var(--space-section); display: flex; align-items: baseline; gap: var(--space-4);
   font-size: var(--text-44); font-weight: 600; letter-spacing: var(--tracking-3); line-height: var(--leading-tight);
 }
 .section-title__num {
@@ -197,7 +198,7 @@ button { font: inherit; cursor: pointer; }
   background: transparent;
   transition: background-color var(--fade), border-color var(--fade);
 }
-.step.is-active { border-top-color: var(--accent); background: rgba(29, 78, 216, 0.07); }
+.step.is-active { border-top-color: var(--accent); background: color-mix(in srgb, var(--accent) 7%, transparent); }
 .step__num { font-family: var(--font-mono); font-size: var(--text-12); color: var(--accent); }
 .step__title { font-size: var(--text-19); font-weight: 600; }
 .step__text { font-size: var(--text-15); line-height: var(--leading-body); color: var(--ink-soft); }
@@ -247,7 +248,7 @@ button { font: inherit; cursor: pointer; }
 .try__note { position: absolute; left: calc(100% - 24px); top: -44px; width: 96px; height: 70px; pointer-events: none; }
 .try__text {
   position: absolute; left: 30px; top: 0; white-space: nowrap;
-  font-family: var(--font-hand); font-size: 26px; font-weight: 500; line-height: var(--leading-tight);
+  font-family: var(--font-hand); font-size: var(--text-26); font-weight: 500; line-height: var(--leading-tight);
   color: var(--pencil); transform: rotate(-6deg);
 }
 .try__arrow { position: absolute; inset: 0; width: 96px; height: 70px; overflow: visible; color: var(--pencil); }
@@ -267,7 +268,7 @@ mark {
 .phone { width: 180px; margin: 0; display: flex; flex-direction: column; gap: var(--space-3); }
 .phone__frame {
   border: 8px solid var(--ink); border-radius: 32px; background: var(--ink);
-  box-shadow: 0 24px 48px -24px rgba(28, 25, 23, 0.35); overflow: hidden;
+  box-shadow: 0 24px 48px -24px color-mix(in srgb, var(--ink) 35%, transparent); overflow: hidden;
 }
 .phone__frame img { display: block; width: 100%; height: auto; }
 .phone__cap { font-family: var(--font-mono); font-size: var(--text-12); color: var(--muted); }
@@ -287,6 +288,7 @@ mark {
 
 /* Labeled list (project-kickoff changes, doc-tailor versions) */
 .labeled { list-style: none; padding: 0; }
+/* 80px key column: fits short keys like "Commands" or "v2.1"; a one-off component width, so literal */
 .labeled__row {
   display: grid; grid-template-columns: 80px minmax(0, 1fr); gap: var(--space-4);
   padding: var(--space-4) 0; border-top: 1px solid var(--rule);
@@ -316,6 +318,7 @@ mark {
 /* "More to come!" lead-in: pencil arrow up from the timeline, handwritten note beside it.
    The stroke ends 9px above the first row so it reads as drawn, not as the timeline. */
 .journey-more { position: relative; min-height: 96px; padding: 6px 0 var(--space-3) var(--space-6); }
+/* 40px is the arrow drawing's box, centered on the timeline rule (left: -20px); a drawing size, not the section gap */
 .journey-more__arrow {
   position: absolute; left: -20px; top: 0; width: 40px; height: 100%; overflow: visible; color: var(--pencil);
 }
@@ -324,9 +327,10 @@ mark {
   transform: rotate(-2deg); transform-origin: left top;
   font-family: var(--font-hand); font-weight: 500; color: var(--pencil);
 }
-.journey-more__title { font-size: 34px; line-height: var(--leading-tight); }
-.journey-more__sub { font-size: 24px; line-height: var(--leading-heading); }
+.journey-more__title { font-size: var(--text-34); line-height: var(--leading-tight); }
+.journey-more__sub { font-size: var(--text-24); line-height: var(--leading-heading); }
 .timeline { list-style: none; padding: 0; border-left: 1px solid var(--ink); }
+/* 112px year column: fits "2024 → now" in mono on one line; a one-off component width, so literal */
 .timeline__row {
   position: relative; display: grid; grid-template-columns: 112px minmax(0, 1fr) minmax(0, 1.3fr);
   gap: var(--space-4); padding: var(--space-4) 0 var(--space-4) var(--space-6); border-top: 1px solid var(--rule);
@@ -341,9 +345,9 @@ mark {
   animation: mh-pulse 2.4s ease-out infinite;
 }
 @keyframes mh-pulse {
-  0% { box-shadow: 0 0 0 0 rgba(29, 78, 216, 0.45); }
-  70% { box-shadow: 0 0 0 10px rgba(29, 78, 216, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(29, 78, 216, 0); }
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 45%, transparent); }
+  70% { box-shadow: 0 0 0 10px color-mix(in srgb, var(--accent) 0%, transparent); }
+  100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 0%, transparent); }
 }
 @media (prefers-reduced-motion: reduce) { .timeline__row--current::before { animation: none; } }
 .timeline__year {
@@ -355,7 +359,7 @@ mark {
 .timeline__title { font-size: var(--text-16); font-weight: 600; }
 .timeline__company { font-size: var(--text-15); color: var(--muted); }
 .timeline__note { font-size: var(--text-15); line-height: var(--leading-body); color: var(--ink-soft); }
-.path__cta { margin-top: 40px; }
+.path__cta { margin-top: var(--space-section); }
 @media (max-width: 500px) {
   .timeline__row { grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
 }
@@ -382,7 +386,7 @@ mark {
 }
 .footer__bottom {
   align-self: stretch; display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-4);
-  margin-top: 40px; padding-top: var(--space-5); border-top: 1px solid var(--rule);
+  margin-top: var(--space-section); padding-top: var(--space-5); border-top: 1px solid var(--rule);
   font-family: var(--font-mono); font-size: var(--text-13); color: var(--muted);
 }
 /* Build-log link after the credit. On its own line, so the credit is no wider than before
