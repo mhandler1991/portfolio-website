@@ -26,7 +26,7 @@
     <link rel="preload" href="/assets/fonts/Geist-Regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/Geist-Medium.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/css/tokens.css">
-    <link rel="stylesheet" href="/css/home.css">
+    <link rel="stylesheet" href="/css/base.css">
     <link rel="stylesheet" href="/css/build-log.css">
   </head>
   <body>
@@ -59,9 +59,9 @@
 
     <main id="main">
       <!-- Header -->
-      <div class="intro wrap">
+      <div class="page-head wrap">
         <a class="link-sm log-back" href="/">← Back to the homepage</a>
-        <h1 class="intro__name">How I built this site</h1>
+        <h1 class="page-title">How I built this site</h1>
         <p class="log-lede">Four months of attempts that didn’t stick, then <mark>one afternoon once the content was right</mark>. This is the whole process, including the parts that didn’t work.</p>
         <p class="log-credit"><span class="pencil-under">I made the calls<svg class="pencil-under__line" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 6 C 25 3.5, 60 7, 99 4"/></svg></span>: what the site is for, what it says, what stays and what goes. Claude was the tool I worked with: it drafted, mocked, reviewed and packaged changes, and Claude Code shipped them. This page is written from my working sessions.</p>
         <ul class="stats">
@@ -90,44 +90,44 @@
           <ul class="directions">
             <li class="direction">
               <div class="direction__swatch" aria-hidden="true"><img src="/assets/build-log/swatch-warm-editorial.webp" alt="" width="448" height="226" loading="lazy"></div>
-              <div class="direction__body"><span class="direction__date">July</span><span class="direction__name"><span class="sr-only">Rejected: </span><span class="intro__strike">Warm editorial<svg class="intro__strike-line" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M1 6 C 28 3.8, 62 6.6, 99 4.2"/></svg></span></span><span class="direction__text">Paper tones, a serif, sage green. The most common AI-made portfolio look there is.</span></div>
+              <div class="direction__body"><span class="direction__date">July</span><span class="direction__name"><span class="sr-only">Rejected: </span><span class="strike">Warm editorial</span></span><span class="direction__text">Paper tones, a serif, sage green. The most common AI-made portfolio look there is.</span></div>
             </li>
             <li class="direction">
               <div class="direction__swatch direction__swatch--empty" aria-hidden="true"><span>No screenshot kept</span></div>
-              <div class="direction__body"><span class="direction__date">July</span><span class="direction__name"><span class="sr-only">Rejected: </span><span class="intro__strike">Thread<svg class="intro__strike-line" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M1 6 C 28 3.8, 62 6.6, 99 4.2"/></svg></span></span><span class="direction__text">An early direction. Not picked.</span></div>
+              <div class="direction__body"><span class="direction__date">July</span><span class="direction__name"><span class="sr-only">Rejected: </span><span class="strike">Thread</span></span><span class="direction__text">An early direction. Not picked.</span></div>
             </li>
             <li class="direction">
               <div class="direction__swatch" aria-hidden="true"><img src="/assets/build-log/swatch-ledger.webp" alt="" width="446" height="226" loading="lazy"></div>
-              <div class="direction__body"><span class="direction__date">July</span><span class="direction__name"><span class="sr-only">Rejected: </span><span class="intro__strike">Ledger<svg class="intro__strike-line" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M1 6 C 28 3.8, 62 6.6, 99 4.2"/></svg></span></span><span class="direction__text">The site as a bank ledger. My favorite of the first three.</span></div>
+              <div class="direction__body"><span class="direction__date">July</span><span class="direction__name"><span class="sr-only">Rejected: </span><span class="strike">Ledger</span></span><span class="direction__text">The site as a bank ledger. My favorite of the first three.</span></div>
             </li>
             <li class="direction">
               <div class="direction__swatch direction__swatch--empty" aria-hidden="true"><span>No screenshot kept</span></div>
-              <div class="direction__body"><span class="direction__date">July</span><span class="direction__name"><span class="sr-only">Rejected: </span><span class="intro__strike">Schematic<svg class="intro__strike-line" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M1 6 C 28 3.8, 62 6.6, 99 4.2"/></svg></span></span><span class="direction__text">Bold, but leaned engineer over product manager.</span></div>
+              <div class="direction__body"><span class="direction__date">July</span><span class="direction__name"><span class="sr-only">Rejected: </span><span class="strike">Schematic</span></span><span class="direction__text">Bold, but leaned engineer over product manager.</span></div>
             </li>
             <li class="direction">
               <div class="direction__swatch" aria-hidden="true"><img src="/assets/build-log/swatch-ledger-v2.webp" alt="" width="448" height="226" loading="lazy"></div>
-              <div class="direction__body"><span class="direction__date">July</span><span class="direction__name"><span class="sr-only">Rejected: </span><span class="intro__strike">Ledger v2<svg class="intro__strike-line" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M1 6 C 28 3.8, 62 6.6, 99 4.2"/></svg></span></span><span class="direction__text">Aged paper, typewriter fills, folio numbers. A costume.</span></div>
+              <div class="direction__body"><span class="direction__date">July</span><span class="direction__name"><span class="sr-only">Rejected: </span><span class="strike">Ledger v2</span></span><span class="direction__text">Aged paper, typewriter fills, folio numbers. A costume.</span></div>
             </li>
             <li class="direction">
               <div class="direction__swatch" aria-hidden="true"><img src="/assets/build-log/swatch-visual-first-v4.webp" alt="" width="446" height="226" loading="lazy"></div>
-              <div class="direction__body"><span class="direction__date">July</span><span class="direction__name"><span class="sr-only">Rejected: </span><span class="intro__strike">Visual-first v4<svg class="intro__strike-line" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M1 6 C 28 3.8, 62 6.6, 99 4.2"/></svg></span></span><span class="direction__text">Big type, diagrams as art. Still the same sage green underneath.</span></div>
+              <div class="direction__body"><span class="direction__date">July</span><span class="direction__name"><span class="sr-only">Rejected: </span><span class="strike">Visual-first v4</span></span><span class="direction__text">Big type, diagrams as art. Still the same sage green underneath.</span></div>
             </li>
             <li class="direction">
               <div class="direction__swatch" aria-hidden="true"><img src="/assets/build-log/swatch-midnight-index.webp" alt="" width="446" height="226" loading="lazy"></div>
-              <div class="direction__body"><span class="direction__date">July</span><span class="direction__name"><span class="sr-only">Rejected: </span><span class="intro__strike">Midnight Index<svg class="intro__strike-line" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M1 6 C 28 3.8, 62 6.6, 99 4.2"/></svg></span></span><span class="direction__text">Near-black, huge numbers, amber. Lost to Color Field.</span></div>
+              <div class="direction__body"><span class="direction__date">July</span><span class="direction__name"><span class="sr-only">Rejected: </span><span class="strike">Midnight Index</span></span><span class="direction__text">Near-black, huge numbers, amber. Lost to Color Field.</span></div>
             </li>
             <li class="direction">
               <div class="direction__swatch" aria-hidden="true"><img src="/assets/build-log/swatch-color-field.webp" alt="" width="448" height="226" loading="lazy"></div>
-              <div class="direction__body"><span class="direction__date">July → November</span><span class="direction__name"><span class="sr-only">Rejected: </span><span class="intro__strike">Color Field, cobalt<svg class="intro__strike-line" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M1 6 C 28 3.8, 62 6.6, 99 4.2"/></svg></span></span><span class="direction__text">Chosen and fully specced. Outgrown once the story moved to building.</span></div>
+              <div class="direction__body"><span class="direction__date">July → November</span><span class="direction__name"><span class="sr-only">Rejected: </span><span class="strike">Color Field, cobalt</span></span><span class="direction__text">Chosen and fully specced. Outgrown once the story moved to building.</span></div>
             </li>
             <li class="direction">
               <div class="direction__swatch" aria-hidden="true"><img src="/assets/build-log/swatch-lab-notebook.webp" alt="" width="448" height="226" loading="lazy"></div>
-              <div class="direction__body"><span class="direction__date">November</span><span class="direction__name"><span class="sr-only">Rejected: </span><span class="intro__strike">Lab notebook<svg class="intro__strike-line" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M1 6 C 28 3.8, 62 6.6, 99 4.2"/></svg></span></span><span class="direction__text">Cream, a serif, red pencil. Still looked AI-made.</span></div>
+              <div class="direction__body"><span class="direction__date">November</span><span class="direction__name"><span class="sr-only">Rejected: </span><span class="strike">Lab notebook</span></span><span class="direction__text">Cream, a serif, red pencil. Still looked AI-made.</span></div>
             </li>
             <li class="direction direction--chosen">
               <div class="direction__swatch direction__swatch--live" aria-hidden="true"><span class="direction__mini-bar"><svg class="direction__mini-mark topbar__mark" viewBox="5.5 5 21.5 22" focusable="false"><path class="topbar__mark-letter" d="M9.21 20.5V7.5H12.41L16 17.57L19.59 7.5H22.79V20.5H20.41V11.53L17.14 20.48H14.86L11.59 11.53V20.5Z"/><path class="topbar__mark-line" d="M7 25.2 C 12 23.8, 18 24.8, 25.5 23.6" fill="none" stroke-width="2.4" stroke-linecap="round"/></svg>Maxwell Handler</span><span class="direction__mini-name">Maxwell Handler</span></div>
               <div class="direction__body"><span class="direction__date">November</span><span class="direction__name">Plain page, real artifacts</span><span class="direction__text">White page, one accent, and a few pencil marks on real content. This one.</span></div>
-              <span class="try__text" aria-hidden="true">this one!</span>
+              <span class="hand-note direction__note" aria-hidden="true">this one!</span>
             </li>
           </ul>
           <p class="log-text log-text--l">Every direction got the same reaction eventually: it looked generated. Some were tasteful, some were bold, one was a costume. <mark>None of them were wrong because of a color or a font.</mark></p>
@@ -251,7 +251,7 @@
         <div class="section__inner">
           <h2 class="section-title" id="tools-title"><span class="section-title__num">07</span>How a change gets made</h2>
           <p class="log-intro">Every change on this site went through the same loop, whether it was a favicon or a full rebuild.</p>
-          <!-- The homepage's step row, without id="steps", so home.js leaves it still -->
+          <!-- The homepage's step row, static: this page loads no step animation -->
           <ol class="steps steps--loop">
             <li class="step"><span class="step__num">01</span><span class="step__title">Talk</span><span class="step__text">I describe the change and what’s wrong with the current one.</span></li>
             <li class="step"><span class="step__num">02</span><span class="step__title">Mock</span><span class="step__text">Claude mocks options side by side on the canvas, usually three.</span></li>
@@ -328,7 +328,7 @@
             <li class="step"><span class="step__num">07</span><span class="step__title">Sync</span><span class="step__text">/merged verifies, cleans up and logs.</span></li>
             <li class="step step--mine"><span class="step__num">08</span><span class="step__title">Promote</span><span class="step__text">stage → main. GitHub Pages builds production from main; I tag the release.</span></li>
           </ol>
-          <p class="workflow__note log-note">Red rules mark the two steps only I can do.</p>
+          <p class="log-note">Red rules mark the two steps only I can do.</p>
           <h3 class="label log-label">The safeguards</h3>
           <ol class="labeled labeled--closed">
             <li class="labeled__row"><span class="labeled__key labeled__key--version">Invoke</span><span class="labeled__val">Every command with a side effect is set to <code>disable-model-invocation: true</code>. Nothing runs unless I type it.</span></li>
@@ -459,7 +459,7 @@
             <!-- The homepage lede's finished state, static. Screen readers get the plain sentence. -->
             <p class="edit-demo__line">
               <span class="sr-only">Product manager and builder in San Diego. I build prototypes and ship them with Claude. I run a technical product team in fintech.</span>
-              <span aria-hidden="true">Product manager <span class="edit-demo__hand">&amp; builder</span> in San Diego. I <span class="intro__strike">write PRDs<svg class="intro__strike-line" viewBox="0 0 100 10" preserveAspectRatio="none" focusable="false"><path pathLength="1" d="M1 6 C 28 3.8, 62 6.6, 99 4.2"/></svg></span> <span class="edit-demo__hand intro__hl">build prototypes</span> and <span class="intro__strike">hand them off<svg class="intro__strike-line" viewBox="0 0 100 10" preserveAspectRatio="none" focusable="false"><path pathLength="1" d="M1 6 C 28 3.8, 62 6.6, 99 4.2"/></svg></span> <span class="edit-demo__hand">ship them with Claude</span>. I run a technical product team in fintech.</span>
+              <span aria-hidden="true">Product manager <span class="edit-demo__hand">&amp; builder</span> in San Diego. I <span class="strike">write PRDs</span> <span class="edit-demo__hand hl">build prototypes</span> and <span class="strike">hand them off</span> <span class="edit-demo__hand">ship them with Claude</span>. I run a technical product team in fintech.</span>
             </p>
           </div>
           <p class="log-text log-text--m">The intro plays once when you land: the old way of doing product gets struck through and rewritten, one edit at a time. That was the idea the whole site grew toward: a working sheet I’m still marking up.</p>
@@ -480,22 +480,22 @@
               <!-- Evergreen on purpose: specific work lives in GitHub issues (README "Keeping the build log true") -->
               <h3 class="label still__label">Open edits</h3>
               <ul class="todo">
-                <li class="todo__item todo__item--done"><svg class="todo__box" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><rect x="1.5" y="1.5" width="15" height="15" rx="3" stroke-width="1.5"/><path class="todo__check" d="M4.5 9.5 L 8 13 L 14 5" stroke-width="2"/></svg><span><span class="sr-only">Done: </span><span class="intro__strike">Pick a direction that doesn’t look generated<svg class="intro__strike-line" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M1 6 C 28 3.8, 62 6.6, 99 4.2"/></svg></span></span></li>
-                <li class="todo__item todo__item--done"><svg class="todo__box" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><rect x="1.5" y="1.5" width="15" height="15" rx="3" stroke-width="1.5"/><path class="todo__check" d="M4.5 9.5 L 8 13 L 14 5" stroke-width="2"/></svg><span><span class="sr-only">Done: </span><span class="intro__strike">Write every word before designing anything<svg class="intro__strike-line" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M1 6 C 28 3.8, 62 6.6, 99 4.2"/></svg></span></span></li>
-                <li class="todo__item todo__item--done"><svg class="todo__box" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><rect x="1.5" y="1.5" width="15" height="15" rx="3" stroke-width="1.5"/><path class="todo__check" d="M4.5 9.5 L 8 13 L 14 5" stroke-width="2"/></svg><span><span class="sr-only">Done: </span><span class="intro__strike">A favicon and a mark<svg class="intro__strike-line" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M1 6 C 28 3.8, 62 6.6, 99 4.2"/></svg></span></span></li>
-                <li class="todo__item todo__item--done"><svg class="todo__box" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><rect x="1.5" y="1.5" width="15" height="15" rx="3" stroke-width="1.5"/><path class="todo__check" d="M4.5 9.5 L 8 13 L 14 5" stroke-width="2"/></svg><span><span class="sr-only">Done: </span><span class="intro__strike">An intro line that edits itself<svg class="intro__strike-line" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M1 6 C 28 3.8, 62 6.6, 99 4.2"/></svg></span></span></li>
-                <li class="todo__item todo__item--done"><svg class="todo__box" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><rect x="1.5" y="1.5" width="15" height="15" rx="3" stroke-width="1.5"/><path class="todo__check" d="M4.5 9.5 L 8 13 L 14 5" stroke-width="2"/></svg><span><span class="sr-only">Done: </span><span class="intro__strike">This page<svg class="intro__strike-line" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M1 6 C 28 3.8, 62 6.6, 99 4.2"/></svg></span></span></li>
+                <li class="todo__item todo__item--done"><svg class="todo__box" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><rect x="1.5" y="1.5" width="15" height="15" rx="3" stroke-width="1.5"/><path class="todo__check" d="M4.5 9.5 L 8 13 L 14 5" stroke-width="2"/></svg><span><span class="sr-only">Done: </span><span class="strike">Pick a direction that doesn’t look generated</span></span></li>
+                <li class="todo__item todo__item--done"><svg class="todo__box" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><rect x="1.5" y="1.5" width="15" height="15" rx="3" stroke-width="1.5"/><path class="todo__check" d="M4.5 9.5 L 8 13 L 14 5" stroke-width="2"/></svg><span><span class="sr-only">Done: </span><span class="strike">Write every word before designing anything</span></span></li>
+                <li class="todo__item todo__item--done"><svg class="todo__box" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><rect x="1.5" y="1.5" width="15" height="15" rx="3" stroke-width="1.5"/><path class="todo__check" d="M4.5 9.5 L 8 13 L 14 5" stroke-width="2"/></svg><span><span class="sr-only">Done: </span><span class="strike">A favicon and a mark</span></span></li>
+                <li class="todo__item todo__item--done"><svg class="todo__box" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><rect x="1.5" y="1.5" width="15" height="15" rx="3" stroke-width="1.5"/><path class="todo__check" d="M4.5 9.5 L 8 13 L 14 5" stroke-width="2"/></svg><span><span class="sr-only">Done: </span><span class="strike">An intro line that edits itself</span></span></li>
+                <li class="todo__item todo__item--done"><svg class="todo__box" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><rect x="1.5" y="1.5" width="15" height="15" rx="3" stroke-width="1.5"/><path class="todo__check" d="M4.5 9.5 L 8 13 L 14 5" stroke-width="2"/></svg><span><span class="sr-only">Done: </span><span class="strike">This page</span></span></li>
                 <li class="todo__item"><svg class="todo__box" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><rect x="1.5" y="1.5" width="15" height="15" rx="3" stroke-width="1.5"/></svg><span><span class="sr-only">To do: </span>Add new builds as they ship</span></li>
                 <li class="todo__item"><svg class="todo__box" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><rect x="1.5" y="1.5" width="15" height="15" rx="3" stroke-width="1.5"/></svg><span><span class="sr-only">To do: </span>Update what’s here as the work changes</span></li>
                 <li class="todo__item"><svg class="todo__box" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><rect x="1.5" y="1.5" width="15" height="15" rx="3" stroke-width="1.5"/></svg><span><span class="sr-only">To do: </span>Track what’s next in the repo’s <a href="https://github.com/mhandler1991/portfolio-website/issues" target="_blank" rel="noopener noreferrer">open issues ↗</a></span></li>
               </ul>
             </div>
             <div class="still__end">
-              <div class="journey-more still__more">
-                <svg class="journey-more__arrow" aria-hidden="true" focusable="false" viewBox="0 0 40 120" preserveAspectRatio="none"><path d="M20 120 C 19 82, 21 40, 20 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M20 4 L 12 16 M20 4 L 28 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-                <div class="journey-more__text">
-                  <p class="journey-more__title">Still learning…</p>
-                  <p class="journey-more__title">Still building…</p>
+              <div class="arrow-note still__more">
+                <svg class="arrow-note__arrow" aria-hidden="true" focusable="false" viewBox="0 0 40 120" preserveAspectRatio="none"><path d="M20 120 C 19 82, 21 40, 20 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M20 4 L 12 16 M20 4 L 28 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                <div class="arrow-note__text">
+                  <p class="arrow-note__title">Still learning…</p>
+                  <p class="arrow-note__title">Still building…</p>
                 </div>
               </div>
               <p class="still__close">The site isn’t finished. It’s the newest version of something I keep editing, which was <span class="pencil-under">more or less the point<svg class="pencil-under__line" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 6 C 25 3.5, 60 7, 99 4"/></svg></span>.</p>
@@ -528,7 +528,6 @@
       </div>
     </footer>
 
-    <!-- Phone menu only; its intro-edit and step parts find nothing here and stop -->
-    <script src="/js/home.js" defer></script>
+    <script src="/js/site.js" defer></script>
   </body>
 </html>

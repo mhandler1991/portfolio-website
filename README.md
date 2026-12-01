@@ -43,12 +43,19 @@ A plain homepage that looks edited by hand: white page, warm near-black type, on
 Static HTML, CSS and vanilla JavaScript. There is no build step, framework, package manager or CSS library.
 
 - [`index.html`](index.html) is the homepage: semantic markup (`header`, `main`, `section`, `article`, `footer`) with no inline styles.
-- [`css/tokens.css`](css/tokens.css) loads first and holds the design tokens plus global rules (links, buttons, focus rings, phone menu visibility).
-- [`css/home.css`](css/home.css) holds `@font-face` declarations and every layout and component style, written in a light BEM style (`.project__title`, `.timeline__row--current`).
-- [`js/home.js`](js/home.js) (deferred) does three things:
+- Both pages load three stylesheets, in this order:
+  - [`css/tokens.css`](css/tokens.css): the design tokens, custom properties on `:root` only.
+  - [`css/base.css`](css/base.css): everything both pages use: `@font-face`, reset, links, buttons, focus rings, skip link, top bar and phone menu, page title, section headers, steps, cards, labeled lists, Worked/Didn’t, the highlighter, the shared pencil marks (`.strike`, `.hand-note`, `.arrow-note`) and the footer.
+  - The page’s own file: [`css/home.css`](css/home.css) for the homepage, [`css/build-log.css`](css/build-log.css) for the build log. The build log doesn’t load `home.css`.
+- Styles are written in a light BEM style (`.project__title`, `.timeline__row--current`). A shared part has a neutral name; neither page uses a class named after the other page’s sections.
+- [`js/site.js`](js/site.js) (deferred, both pages) runs the phone menu.
+- [`js/home.js`](js/home.js) (deferred, homepage only) does two things:
   - **Intro edit:** once per page load, when the lede is 60% on screen, strikes “write PRDs” and “hand them off” and writes the new words in pencil; a replay link fades in after. The finished marks are the CSS default, so reduced motion and no-JS show them without animation.
-  - **Workflow steps:** highlights steps 01 to 05 in turn, only while the row is at least half on screen, pauses on hover, stops after two cycles, and does nothing when the visitor prefers reduced motion.
-  - **Phone menu:** at 640px and under, a Menu button opens the section links. It keeps `aria-expanded` in sync, and closes on a link click or Escape.
+  - **Workflow steps:** highlights steps 01 to 05 in turn, only while the row is at least half on screen, pauses on hover, stops after two cycles, and does nothing when the visitor prefers reduced motion. Its timer runs only while the row is on screen and not hovered.
+
+The phone menu: at 640px and under, a Menu button opens the section links. It keeps `aria-expanded` in sync, and closes on a link click or Escape.
+
+The homepage’s strikes are inline SVG because the intro edit animates them; the build log’s are static, so `.strike` draws its line with a CSS mask and the markup has no SVG. At 500px and under, the build log’s “Open edits” strikes become a plain line-through, because a one-line drawn strike can’t follow wrapped text.
 
 Layout breakpoints: 640px (compact top bar and menu) and 500px (Journey rows and the footer line stack). Builds entries switch from two columns to one on their own when the content column gets too narrow.
 
@@ -70,11 +77,13 @@ Layout breakpoints: 640px (compact top bar and menu) and 500px (Journey rows and
 ├── how-i-built-this/
 │   └── index.html             # The build log page
 ├── css/
-│   ├── tokens.css             # Design tokens and global rules
-│   ├── home.css               # Fonts, layout and components
-│   └── build-log.css          # Styles only the build log needs
+│   ├── tokens.css             # Design tokens (:root only)
+│   ├── base.css               # Fonts, globals and parts both pages share
+│   ├── home.css               # Homepage-only sections
+│   └── build-log.css          # Build-log-only sections
 ├── js/
-│   └── home.js                # Intro edit, step animation and phone menu
+│   ├── site.js                # Phone menu (both pages)
+│   └── home.js                # Intro edit and step animation (homepage only)
 ├── assets/
 │   ├── profile.jpg            # Link-preview image (Open Graph, Twitter)
 │   ├── build-log/             # Swatch and canvas images for the build log
