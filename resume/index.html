@@ -6,13 +6,14 @@
     <title>Resume · Maxwell Handler</title>
     <meta name="robots" content="noindex">
     <meta name="theme-color" content="#FFFFFF">
-    <!-- The one home of the resume URL. Every Resume link on the site points at /resume/;
-         change the URL here (twice: the redirect and the fallback link) and nowhere else. -->
+    <!-- /resume/ is the short URL to share. Site links go straight to the Google Doc, so the
+         URL lives in index.html, 404.html, how-i-built-this/index.html, netlify.toml and here
+         (the redirect, the top-bar link and the fallback link). Change it in all of them. -->
     <meta http-equiv="refresh" content="0; url=https://docs.google.com/document/d/e/2PACX-1vSa-t4wATxsqZ1v1dI01KLWl1qcXCpfRZHEnMni4DiZBZm3Ps03OzvPxouRccdBIYNO9RE2usWgWGFq/pub">
     <link rel="icon" href="/favicon.ico" sizes="48x48">
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <link rel="manifest" href="/site.webmanifest">
+    <link rel="manifest" href="/assets/icons/site.webmanifest">
 
     <link rel="preload" href="/assets/fonts/Geist-Regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/Geist-Medium.woff2" as="font" type="font/woff2" crossorigin>
@@ -34,7 +35,7 @@
             <a href="/#journey">Journey</a>
             <a href="/#contact">Contact</a>
           </div>
-          <a class="topbar__resume" href="/resume/" target="_blank" rel="noopener noreferrer">Resume ↗</a>
+          <a class="topbar__resume" href="https://docs.google.com/document/d/e/2PACX-1vSa-t4wATxsqZ1v1dI01KLWl1qcXCpfRZHEnMni4DiZBZm3Ps03OzvPxouRccdBIYNO9RE2usWgWGFq/pub" target="_blank" rel="noopener noreferrer">Resume ↗</a>
           <button type="button" class="btn btn--secondary menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu-panel">Menu</button>
         </div>
       </nav>

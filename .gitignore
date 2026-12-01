@@ -1,7 +1,4 @@
-handoff/
 .DS_Store
-journey-update/
-favicon-update/
 .claude/settings.local.json
-intro-edit/
-topbar-mark/
+# Local working folders (handoff kits, specs, references); never committed, public repo
+_work/

@@ -9,6 +9,21 @@
   [headers.values]
     X-Robots-Tag = "noindex"
 
+# /resume/ is the shareable short URL for the resume. GitHub Pages serves resume/index.html,
+# which redirects in the browser; here a server redirect skips that page. force = true,
+# because the file exists. Keep the URL in sync with resume/index.html.
+[[redirects]]
+  from = "/resume"
+  to = "https://docs.google.com/document/d/e/2PACX-1vSa-t4wATxsqZ1v1dI01KLWl1qcXCpfRZHEnMni4DiZBZm3Ps03OzvPxouRccdBIYNO9RE2usWgWGFq/pub"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/resume/*"
+  to = "https://docs.google.com/document/d/e/2PACX-1vSa-t4wATxsqZ1v1dI01KLWl1qcXCpfRZHEnMni4DiZBZm3Ps03OzvPxouRccdBIYNO9RE2usWgWGFq/pub"
+  status = 302
+  force = true
+
 # Repo files that aren't site content get the site's 404 page: the files _config.yml
 # keeps off GitHub Pages, plus the two config files themselves. Dotfolders (.github,
 # .claude) are already unpublished by Netlify. force = true, because by default a

@@ -65,13 +65,8 @@ Layout breakpoints: 640px (compact top bar and menu) and 500px (Journey rows and
 .
 ├── index.html                 # The homepage
 ├── 404.html                   # Served for any missing path (Pages and Netlify); noindex
-├── favicon.ico                # Icon set: 16, 32 and 48px fallback
-├── favicon.svg                # Icon set: scalable tab icon
-├── favicon-32.png             # Icon set: explicit 32px PNG
-├── apple-touch-icon.png       # Icon set: iOS home screen (180px)
-├── icon-192.png               # Icon set: Android, via the manifest
-├── icon-512.png               # Icon set: Android, via the manifest
-├── site.webmanifest           # Points Android at the two icons
+├── favicon.ico                # Icon set: 16, 32 and 48px fallback (stays at the root: browsers request it unprompted)
+├── apple-touch-icon.png       # Icon set: iOS home screen, 180px (stays at the root for the same reason)
 ├── robots.txt                 # Allows all but /archive/, names the sitemap
 ├── sitemap.xml                # The two live pages, by hand
 ├── _config.yml                # GitHub Pages: keeps non-site files unpublished
@@ -79,7 +74,7 @@ Layout breakpoints: 640px (compact top bar and menu) and 500px (Journey rows and
 ├── how-i-built-this/
 │   └── index.html             # The build log page
 ├── resume/
-│   └── index.html             # /resume/: redirects to the Google Docs resume; noindex
+│   └── index.html             # /resume/: shareable short URL that redirects to the Google Docs resume; noindex
 ├── css/
 │   ├── tokens.css             # Design tokens (:root only)
 │   ├── base.css               # Fonts, globals and parts both pages share
@@ -92,6 +87,7 @@ Layout breakpoints: 640px (compact top bar and menu) and 500px (Journey rows and
 │   ├── card.png               # Link-preview card, 1200×630 (Open Graph, Twitter)
 │   ├── profile.jpg            # Portrait, used only by the archived pages
 │   ├── build-log/             # Swatch and canvas images for the build log
+│   ├── icons/                 # favicon.svg (tab icon), favicon-32.png, icon-192/512.png (Android) and site.webmanifest
 │   └── fonts/                 # Geist, Geist Mono, Caveat (woff2) + OFL licenses
 ├── archive/                   # Previous site, kept for reference (noindex)
 │   ├── favicon.svg            # Old icon, used by the archived pages
@@ -124,7 +120,7 @@ Before shipping a change, check it at 375, 768, 1280 and 1440px wide.
 
 ### The resume link
 
-Every Resume link on the site points at `/resume/`, which redirects to the Google Docs resume and opens in a new tab. The Google Docs URL lives only in [`resume/index.html`](resume/index.html), in its redirect and its fallback link. To change the resume, change it there. `maxwellhandler.com/resume` is safe to share.
+Every Resume link on the site points straight at the Google Docs resume and opens in a new tab, so there’s no in-between page. `maxwellhandler.com/resume` is the short URL to share: on GitHub Pages, [`resume/index.html`](resume/index.html) redirects to the Doc, and on Netlify a 302 in `netlify.toml` does it before that page loads. To change the resume, replace the Google Docs URL in `index.html`, `404.html`, `how-i-built-this/index.html`, `resume/index.html` and `netlify.toml`.
 
 ### The link-preview card
 
