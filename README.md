@@ -75,6 +75,7 @@ Layout breakpoints: 640px (compact top bar and menu) and 500px (Journey rows and
 ├── robots.txt                 # Allows all but /archive/, names the sitemap
 ├── sitemap.xml                # The two live pages, by hand
 ├── _config.yml                # GitHub Pages: keeps non-site files unpublished
+├── netlify.toml               # Netlify (staging): noindex header, 404 for non-site files
 ├── how-i-built-this/
 │   └── index.html             # The build log page
 ├── resume/
@@ -158,7 +159,14 @@ Copy rules: curly quotes and apostrophes (’ “ ”), arrows → and ↗, and 
 
 The custom domain is set by [`CNAME`](CNAME). `stage` is the repository’s default branch; GitHub Pages builds from `main`.
 
-GitHub Pages runs Jekyll, which would otherwise publish every Markdown file in the repo as a page. [`_config.yml`](_config.yml) excludes `docs/`, `CLAUDE.md`, `README.md` and `LICENSE`; add any new non-site file or folder to that list. Netlify doesn’t run Jekyll, so the exclusions only show on production. When a page is added or removed, update [`sitemap.xml`](sitemap.xml). The full branch and command loop is in [`docs/workflow.md`](docs/workflow.md).
+Each host reads its own config file, and neither is a build step:
+
+| File | Host | What it does |
+| --- | --- | --- |
+| [`_config.yml`](_config.yml) | GitHub Pages (production) | Jekyll would otherwise publish every Markdown file as a page. It excludes `docs/`, `CLAUDE.md`, `README.md`, `LICENSE` and `netlify.toml`. |
+| [`netlify.toml`](netlify.toml) | Netlify (staging) | Sends `X-Robots-Tag: noindex` on every response, so search engines skip staging, and returns the 404 page for `docs/`, `CLAUDE.md`, `README.md`, `LICENSE`, `_config.yml` and `netlify.toml`. |
+
+When you add a non-site file or folder, add it to both lists. Netlify already skips dotfolders (`.github/`, `.claude/`). When a page is added or removed, update [`sitemap.xml`](sitemap.xml). The full branch and command loop is in [`docs/workflow.md`](docs/workflow.md).
 
 ## Accessibility
 
